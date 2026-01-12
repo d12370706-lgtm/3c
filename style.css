@@ -1,0 +1,64 @@
+:root{--bg:#f6f6f6;--card:#fff;--accent:#d18ad0;--muted:#777;}
+*{box-sizing:border-box}
+.container{
+  max-width:1100px;
+  margin:40px auto;
+  padding:20px;
+  background: transparent; /* 明確指定 */
+}
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 24px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+}
+.nav a{text-decoration:none;color:#333;margin-left:16px;font-weight:600}
+.nav a.active{color:var(--accent)}
+.logo{font-weight:800}
+.hero{
+  display:flex;
+  justify-content:center;
+  padding:60px 0;
+}
+.profile-card{display:flex;gap:24px;background:#fff;padding:28px;border-radius:14px}
+.avatar{width:160px;height:160px;border-radius:50%;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.name{margin:0;font-size:28px}
+.role{color:var(--muted);margin-bottom:12px}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none}
+.section-title{font-size:22px;margin-bottom:20px}
+.projects{display:grid;gap:16px}
+.project-card{display:flex;gap:16px;background:#fff;padding:16px;border-radius:10px}
+.project-thumb{
+  width:180px;        /* 想要多大就改這 */
+  height:120px;
+  flex-shrink:0;      /* ★ 防止被擠壓 */
+  overflow:hidden;
+  border-radius:10px;
+  background:#eee;    /* 圖還沒載入時也好看 */
+}
+.project-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;   /* 關鍵：裁切而非拉伸 */
+  display:block;
+}
+.card{background:#fff;padding:24px;border-radius:12px}
+footer{text-align:center;color:var(--muted);padding:20px}
+body{
+  margin:0;
+  font-family:Inter,system-ui;
+  min-height:100vh;
+  position: relative;
+  background: url("images/背景.jpg") center / cover no-repeat fixed;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: rgba(255,255,255,0.75);
+  z-index:-1;
+}
